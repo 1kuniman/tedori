@@ -1,65 +1,36 @@
-import Image from "next/image";
+import SiteLayout from "./components/SiteLayout";
+import TedoriCalculator from "./components/TedoriCalculator";
+import AdSpace from "./components/AdSpace";
+import AffiliateSpace from "./components/AffiliateSpace";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <SiteLayout>
+      <div className="space-y-6">
+        <div className="text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">手取り計算機</h1>
+          <p className="text-gray-500 text-sm sm:text-base">額面年収・月収から所得税・住民税・社会保険料を自動計算</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <AdSpace className="mb-2" />
+
+        <TedoriCalculator />
+
+        {/* アフィリエイトバナー */}
+        <AffiliateSpace className="mt-4" />
+
+        <AdSpace className="mt-2" />
+
+        {/* 解説 */}
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+          <h2 className="text-base font-bold text-gray-800 mb-3">手取りとは？</h2>
+          <div className="text-sm text-gray-600 space-y-2">
+            <p>手取りとは、額面の給与から各種税金・社会保険料を差し引いた実際に受け取れる金額です。</p>
+            <p>主な控除項目：<strong>健康保険料</strong>・<strong>厚生年金保険料</strong>・<strong>雇用保険料</strong>・<strong>所得税</strong>・<strong>住民税</strong>（40歳以上は介護保険も）</p>
+            <p>一般的に手取りは額面の<strong>75〜80%</strong>程度になります。年収が上がるほど税率が高くなるため手取り率は下がります。</p>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </SiteLayout>
   );
 }
